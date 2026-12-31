@@ -1,0 +1,45 @@
+python -m venv venv
+venv\Scripts\activate
+
+# 1 Sample code – FastAPI backend
+pip install fastapi uvicorn pydantic
+python -m pip install -r requirements.txt
+python -m pip freeze > requirements.txt
+uvicorn main:app --reload --port 8000
+
+    # Test the API
+    http://localhost:8000/api/fleet/telemetry
+
+
+        {
+        "vehicle_id": "BUS-001",
+        "driver_id": "DRV-1001",
+        "speed": 110,
+        "latitude": 25.2048,
+        "longitude": 55.2708,
+        "harsh_braking": true,
+        "harsh_acceleration": false,
+        "phone_detected": true,
+        "fatigue_probability": 0.92
+        }
+
+        Example response:
+        {
+            "success": true,
+            "message": "Telemetry processed",
+            "data": {
+                "vehicle_id": "BUS-001",
+                "driver_id": "DRV-1001",
+                "risk_score": 100,
+                "risk_level": "HIGH",
+                "alerts": [
+                    "High speed detected",
+                    "Harsh braking detected",
+                    "Phone usage detected",
+                    "Possible driver fatigue"
+                ]
+            }
+        }
+
+
+    # AI fatigue detection using Python
